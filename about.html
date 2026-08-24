@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+            <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4361ee;
+            text-decoration: none;
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            color: #4361ee;
+        }
+        
+        /* Main content layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        /* Article styles */
+        article {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .article-header {
+            margin-bottom: 20px;
+        }
+        
+        .article-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .article-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .article-content p {
+            margin-bottom: 20px;
+        }
+        
+        .article-content h2 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: #333;
+        }
+        
+        /* Sidebar styles */
+        .sidebar {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-widget {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #4361ee;
+            padding-bottom: 10px;
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #4361ee;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .site-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .article-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+        <style>
+    /* Additional styles for enhanced features */
+    
+    /* Read more link */
+    .read-more {
+        display: inline-block;
+        margin-top: 20px;
+        color: #4361ee;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .read-more:hover {
+        text-decoration: underline;
+    }
+    
+    /* Comment section */
+    .comments {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #eee;
+    }
+    
+    .comment {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .comment-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    
+    .comment-author {
+        font-weight: bold;
+    }
+    
+    .comment-date {
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    /* Comment form */
+    .comment-form {
+        margin-top: 30px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    
+    .form-group textarea {
+        min-height: 100px;
+    }
+    
+    /* Social sharing */
+    .social-sharing {
+        margin: 30px 0;
+        display: flex;
+        gap: 10px;
+    }
+    
+    .share-btn {
+        padding: 8px 15px;
+        background-color: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .share-btn:hover {
+        background-color: #e9ecef;
+    }
+    
+    /* Related articles */
+    .related-articles {
+        margin-top: 50px;
+    }
+    
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+    }
+    
+    .related-article {
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    
+    .related-article:hover {
+        transform: translateY(-5px);
+    }
+    
+    .related-image {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+    
+    .related-content {
+        padding: 15px;
+    }
+    
+    .related-title {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+    
+    /* Search widget */
+    .search-form {
+        display: flex;
+        margin-bottom: 20px;
+    }
+    
+    .search-input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px 0 0 4px;
+    }
+    
+    .search-button {
+        padding: 10px 15px;
+        background-color: #4361ee;
+        color: white;
+        border: none;
+        border-radius: 0 4px 4px 0;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+    <header>
+
+        <div class="container">
+    <div class="site-header">
+        <span><a href="evergreenintiative.html">Back to home</a></span>
+        <a href="#" class="logo">About us</a>
+        <span><img src="check - Copy.png" width="100"></span>
+    </div>
+    </div>
+    <div class="container">
+<div class="main-content">
+    <div class="articles">
+        <article>
+        <div class="article-header">
+            <div class="article-meta">
+            <span>5 mins read</span>•
+            <span>Evergreen Initiative</span>
+        </div>
+        <h2 class="article-title">About Us</h2>
+        <div class="article-content">
+            <p>
+                Evergreen Initiative Young Minds Empowerment Foundation is a youth-focused non-profit organization dedicated to nurturing, empowering, and transforming young minds through education, mentorship, leadership development, and character building.
+    
+        We believe that every young person has unique potential waiting to be discovered and developed. Our mission is to provide the right environment, guidance, and opportunities that enable children and young people to grow academically, morally, emotionally, and socially.
+        
+        Through impactful programmes such as the Academic Turnaround Programme, leadership and personal development sessions, mentorship initiatives, and community outreach, we inspire young people to believe in themselves, embrace lifelong learning, and become responsible leaders who make positive contributions to society.
+    
+        At Evergreen Initiative, we also partner with parents, teachers, schools, and communities because we believe that raising confident, purpose-driven young people is a shared responsibility.
+        
+        Our vision extends beyond academic success. We are committed to building a generation of young people who are equipped with knowledge, guided by strong values, and empowered to create lasting impact wherever they find themselves.
+    </p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</header>
+</body>   
+</html>

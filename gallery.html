@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundation Gallery - Evergreen Initiative</title>
+    <style>
+        /* Modern Design System Variables */
+        :root {
+            --primary: #1b4332;       /* Deep evergreen */
+            --primary-light: #2d6a4f; /* Accent green */
+            --accent: #4361ee;        /* Electric blue */
+            --bg: #f8fafc;            /* Clean light grey */
+            --text-main: #0f172a;     /* Dark slate */
+            --text-muted: #64748b;    /* Cool grey text */
+            --radius-lg: 16px;
+            --radius-md: 8px;
+            --shadow: 0 10px 30px -10px rgba(27, 67, 50, 0.12);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 60px 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Luxury Header */
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .gallery-header h1 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+        }
+
+        .gallery-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Enhanced Interactive Audio Module */
+        .audio-container {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            max-width: 550px;
+            margin: 0 auto 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .audio-container h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .audio-upload-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(45, 106, 79, 0.2);
+        }
+
+        .audio-upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.3);
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: var(--radius-md);
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin: 40px 0 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, rgba(27,67,50,0.15), transparent);
+        }
+
+        /* Grid Framework with CSS Grid */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Interactive Showcase Cards */
+        .media-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            aspect-ratio: 4 / 3;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .media-card img, .media-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        /* Hover Overlay UI Card System */
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(27, 67, 50, 0.9) 0%, rgba(27, 67, 50, 0.4) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        /* Zoom and Reveal Animations */
+        .media-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(27, 67, 50, 0.25);
+        }
+
+        .media-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .media-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-overlay h4 {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .card-overlay p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+            margin-top: 4px;
+            transform: translateY(10px);
+            transition: var(--transition);
+            transition-delay: 0.05s;
+        }
+
+        .media-card:hover h4, .media-card:hover p {
+            transform: translateY(0);
+        }
+
+        /* Video Showcase Card Layout Modifier */
+        .video-card {
+            grid-column: 1 / -1;
+            max-width: 650px;
+            margin: 0 auto;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .gallery-header h1 { font-size: 2.2rem; }
+            body { padding: 40px 15px; }
+            .media-grid { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Main Gallery Header Banner -->
+        <header class="gallery-header">
+            <h1>Evergreen Media Showcase</h1>
+            <p>&copy; Evergreen Initiative. Young Minds Empowerment Foundation.</p>
+        </header>
+
+        <!-- Functional Local Audio Engine Submodule -->
+        <section class="audio-container">
+            <h2>Select an Audio File from Your PC</h2>
+            <label for="audioPicker" class="audio-upload-btn">
+                Browse System Audio
+            </label>
+            <input type="file" id="audioPicker" accept="audio/*">
+            <div class="player-container">
+                <audio id="audioPlayer" controls style="display:none;"></audio>
+            </div>
+        </section>
+
+        <!-- Foundation Video Timeline Highlight -->
+        <h2 class="section-title">Video Highlights</h2>
+        <div style="display: flex; width: 100%; justify-content: center; margin-bottom: 40px;">
+            <div class="media-card video-card">
+                <video src="2026-07-05-192412619.mp4" controls></video>
+            </div>
+        </div>
+
+        <!-- Foundation Event Photo Grid Matrix -->
+        <h2 class="section-title">Photo Documentation Gallery</h2>
+        <div class="media-grid">
+            
+            <!-- Repeating Card Block Samples with Dynamic Overlay Structure Built In -->
+            <div class="media-card">
+                <img src="file_0000000048d871f4a624379b0ced8b9f.png" alt="Empowerment Setup">
+                <div class="card-overlay">
+                    <h4>Community Outreach</h4>
+                    <p>Evergreen Initiative Project Focus</p>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <img src="file_0000000077d4720aa926f7502d1cf348.png" alt="Foundation Media Asset">
+                <div class="card-overlay">
+                    <h4>Youth Workshop</h4>
+                    <p>Skill Acquisition & Training</p>
+                </div>
+            </div>
+
+            <div class="media-card">
+                <img src="file_000000008d3c71f4948e6e5112499cc0.png" alt="Foundation Media Asset">
+                <div class="card-overlay">
+                    <h4>Leadership Forum</h4>
+                    <p>Empowering Emerging Innovators</p>
+                </div>
+            </div>
+
+            <div class="media-card"><img src="FB_IMG_1774806563717.jpg" alt="Activity Area"><div class="card-overlay"><h4>Field Activities</h4><p>Community Empowerment</p></div></div>
+            <div class="media-card"><img src="IMG_20260514_084215_9.jpg" alt="Activity Area"><div class="card-overlay"><h4>Exhibition Event</h4><p>Youth Projects Showcase</p></div></div>
+            <div class="media-card"><img src="IMG_20260514_084514_1.jpg" alt="Activity Area"><div class="card-overlay"><h4>Innovation Camp</h4><p>Nurturing Young Thinkers</p></div></div>
+            <div class="media-card"><img src="IMG_20260514_085345_1.jpg" alt="Activity Area"><div class="card-overlay"><h4>Empowerment Summit</h4><p>Strategic Action Class</p></div></div>
+            <div class="media-card"><img src="Snapchat-356563081.jpg" alt="Activity Area"><div class="card-overlay"><h4>Volunteer Meetup</h4><p>Team Building Event</p></div></div>
+            <div class="media-card"><img src="IMG-20250906-WA0006.jpg" alt="Activity Area"><div class="card-overlay"><h4>Project Launch</h4><p>Empowerment Track Initialization</p></div></div>
+            
+            <!-- Standard Fallback Base Cards for remaining assets -->
+            <div class="media-card"><img src="IMG-20250927-WA0012.jpg" alt="Activity Asset"><div class="card-overlay"><h4>Milestone Celebration</h4><p>Foundation Impact Event</p></div></div>

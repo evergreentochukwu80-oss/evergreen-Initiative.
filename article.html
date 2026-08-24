@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles</title>
+            <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4361ee;
+            text-decoration: none;
+        }
+        
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            color: #4361ee;
+        }
+        
+        /* Main content layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        /* Article styles */
+        article {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .article-header {
+            margin-bottom: 20px;
+        }
+        
+        .article-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .article-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .article-content p {
+            margin-bottom: 20px;
+        }
+        
+        .article-content h2 {
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+            color: #333;
+        }
+        
+        /* Sidebar styles */
+        .sidebar {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-widget {
+            margin-bottom: 30px;
+        }
+        
+        .sidebar-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #4361ee;
+            padding-bottom: 10px;
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #4361ee;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .site-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .article-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+        <style>
+    /* Additional styles for enhanced features */
+    
+    /* Read more link */
+    .read-more {
+        display: inline-block;
+        margin-top: 20px;
+        color: #4361ee;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .read-more:hover {
+        text-decoration: underline;
+    }
+    
+    /* Comment section */
+    .comments {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #eee;
+    }
+    
+    .comment {
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .comment-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    
+    .comment-author {
+        font-weight: bold;
+    }
+    
+    .comment-date {
+        color: #666;
+        font-size: 0.9rem;
+    }
+    
+    /* Comment form */
+    .comment-form {
+        margin-top: 30px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    
+    .form-group textarea {
+        min-height: 100px;
+    }
+    
+    /* Social sharing */
+    .social-sharing {
+        margin: 30px 0;
+        display: flex;
+        gap: 10px;
+    }
+    
+    .share-btn {
+        padding: 8px 15px;
+        background-color: #f8f9fa;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .share-btn:hover {
+        background-color: #e9ecef;
+    }
+    
+    /* Related articles */
+    .related-articles {
+        margin-top: 50px;
+    }
+    
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+    }
+    
+    .related-article {
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    
+    .related-article:hover {
+        transform: translateY(-5px);
+    }
+    
+    .related-image {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+    }
+    
+    .related-content {
+        padding: 15px;
+    }
+    
+    .related-title {
+        font-size: 1.1rem;
+        margin-bottom: 10px;
+    }
+    
+    /* Search widget */
+    .search-form {
+        display: flex;
+        margin-bottom: 20px;
+    }
+    
+    .search-input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px 0 0 4px;
+    }
+    
+    .search-button {
+        padding: 10px 15px;
+        background-color: #4361ee;
+        color: white;
+        border: none;
+        border-radius: 0 4px 4px 0;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="site-header">
+                <span><a href="evergreenintiative.html">Back to home</a></span>
+                <a href="#" class="logo">Article</a>
+                <img src="check - Copy.png" width="100">
+        </div>
+        </div>
+        <div class="container">
+        <div class="main-content">
+        <div class="articles">
+        <article>
+            <div class="article-header">
+                <div class="article-meta">
+                    <span>10 mins read</span> • 
+                    <span>Evergreen Initiative</span>
+                    <p><h2 class="article-title">Article</h2></p>
+                <div class="article-content">
+            <p><strong>The Young Minds Growth Series</strong></p>
+                
+            </div>
+        </div>
+    </div>
+    <br><h3>Why Character Matters More Than Talent</h3>
+    
+
+        By Precious Okpala
+        Founder, Evergreen Initiative Young Minds Empowerment Foundation
+        
+        <br><h3>Introduction</h3>
+
+        Talent is attractive. It captures attention, earns applause, and opens doors. Whether in academics, sports, music, leadership, or business, talented people often stand out. However, while talent may bring opportunities, it is character that determines whether those opportunities are sustained.
+
+        We live in a world that celebrates giftedness but often overlooks integrity. We admire intelligence, creativity, eloquence, and exceptional skills, yet history repeatedly reminds us that talent without character can lead to failure.
+        
+        At Evergreen Initiative Young Minds Empowerment Foundation, we believe that true success is not measured only by what a person can do but by who that person is. Character is the foundation upon which lasting success is built.
+
+        <br><h3>What Is Character?</h3>
+        
+        Character is the sum of the moral qualities, values, attitudes, and behaviours that define who a person truly is. It is what guides your decisions when no one is watching.
+
+        <h3>Character is reflected in:</h3>
+        <ul>
+            <li>- Honesty</li>
+    <li>- Integrity</li>
+    <li>- Respect</li>
+<li>- Responsibility</li>
+<li>- Kindness</li>
+<li>- Self-discipline</li>
+<li>- Humility</li>
+<li>- Accountability</li>
+</ul>
+Unlike talent, which may be natural, character is developed through daily choices and consistent practice.
+
+<br><h3>What Is Talent?</h3>
+
+Talent is a natural ability or skill that enables a person to perform exceptionally well in a particular area. Some people are naturally gifted in academics, music, writing, public speaking, leadership, sports, or creative arts.
+
+<br>Talent is a gift.
+
+<br>Character is a choice.
+
+<br><h3>Why Character Matters More Than Talent</h3>
+<ul>
+    
+    <li>
+        1. Talent Opens Doors; Character Keeps Them Open
+        
+        A talented student may gain admission into a prestigious school, but without discipline and responsibility, academic success becomes difficult.
+        
+        An employee may be hired because of exceptional skills but may lose the job because of dishonesty or poor attitude.
+        
+        Many opportunities are lost, not because people lack talent, but because they lack character.
+    </li>
+        <li>
+            2. People Trust Character More Than Talent
+            
+            Trust is built on integrity.
+            
+            Parents trust teachers with good character.
+            
+    Employers promote employees they can depend on.
+    
+    Friends remain loyal to people who are truthful and dependable.
+
+    People may admire your talent, but they build lasting relationships because of your character.
+</li>
+<li>
+    3. Character Determines Your Reputation
+    
+    Your reputation is what people consistently experience from you.
+    
+    You may be remembered as:
+    
+    - Honest or dishonest.
+    - Humble or arrogant.
+    - Reliable or unreliable.
+- Respectful or disrespectful.
+
+Long after your achievements are forgotten, your character continues to speak for you.
+</li>
+<li>
+    4. Talent Can Take You Up; Character Keeps You There
+    
+    Many people rise quickly because of their abilities but fall just as quickly because they fail to manage success wisely.
+    
+    Character provides stability during success and strength during challenges.
+    
+    Building Character in Young People
+    
+    Character is intentionally developed.
+    
+    Parents, teachers, mentors, and community leaders all have a role to play.
+    
+    <h3>Young people build character by:</h3>
+    <ul>
+        <li>- Keeping their promises.</li>
+        <li>- Taking responsibility for mistakes.</li>
+        <li>- Respecting others.</li>
+        <li>- Speaking the truth. </li>
+      <li> - Being disciplined in their studies.</li>
+        <li>- Serving others with humility.</li>
+       <li> - Choosing friends wisely.</li>
+       <li> - Learning from correction.</li>
+    </ul>
+</li>
+</ul>
+<h3>A Lesson from the Bamboo Tree</h3>
+
+The Chinese bamboo tree spends years developing its roots before it grows rapidly above the ground.
+
+Character works the same way.
+
+The quiet moments when no one notices your efforts are often the seasons when integrity, resilience, patience, and discipline are taking root.
+
+Strong roots produce strong lives.
+
+<br><h3>A Message to Parents and Teachers</h3>
+
+Do not focus only on your child's grades.
+
+<h3>Ask questions like: <h3></h3>
+<ul>
+    
+    <li>- Is my child honest?</li>
+    <li>- Is my child respectful?</li>
+    <li>- Is my child responsible?</li>
+    <li>- Is my child compassionate?</li>
+    <li>- Is my child developing self-control?</li>
+</ul>
+
+Academic excellence without good character is incomplete.
+
+Raise children who are not only intelligent but also trustworthy, kind, and responsible.
+
+<h3>Reflection Questions</h3>
+
+<li>- What kind of person am I becoming?</li>
+<li>- What character trait do I need to improve?</li>
+<li>- If people described me in one word, what would it be?</li>
+<li>- Am I investing as much in my character as I am in my talents?</li>
+
+<h3>Weekly Challenge</h3>
+
+This week, choose one character trait—such as honesty, kindness, patience, or responsibility—and practise it intentionally every day. Small, consistent actions shape lasting character.
+
+<h3>Conclusion</h3>
+
+Talent may make you noticeable, but character makes you unforgettable.
+
+The world does not simply need more gifted people; it needs more people whose gifts are guided by integrity, compassion, and responsibility.
+
+Invest in your talent, but never neglect your character.
+
+Because in the end, who you are will always be more important than what you can do.
+
+<br>Precious Okpala
+Founder of Evergreen Initiative Young Minds Empowerment Foundation
+
+Inspiring Growth. Building Character. Empowering Young Minds.
+
+
+
+The Young Minds Growth Series
+
+The Power of Small Daily Habits
+
+By Precious Okpala
+Founder, Evergreen Initiative Young Minds Empowerment Foundation
+
+<h3>Introduction</h3>
+
+When people admire successful individuals, they often notice the achievements but overlook the daily habits that made those achievements possible.
+
+An excellent student is not made by studying only the night before an examination.
+
+A healthy person is not built by exercising once in a while.
+
+A person of strong character does not become trustworthy overnight.
+
+Greatness is rarely the result of one extraordinary action. More often, it is the outcome of many ordinary actions repeated consistently over time.
+
+Life is shaped, not by what we do occasionally, but by what we do every day.
+
+<h3>What Is a Habit?</h3>
+
+A habit is a behaviour that is repeated regularly until it becomes part of your daily life.
+
+Some habits move us forward, while others quietly hold us back.
+
+Every habit is like planting a seed. At first, the seed seems insignificant, but with time, it produces a harvest.
+
+That is why we must choose our daily habits wisely.
+
+Little Things Become Big Things
+
+Imagine filling a bucket with drops of water.
+
+One drop may seem meaningless, but thousands of drops eventually fill the bucket.
+
+Growth works the same way.
+
+Reading ten pages every day may not seem impressive, but after one year, you would have read thousands of pages and gained knowledge that could change your life.
+
+Saving a small amount regularly can become a significant investment.
+
+Speaking kindly every day strengthens relationships.
+
+Praying consistently deepens your spiritual life.
+
+Small actions, repeated consistently, produce extraordinary results.
+
+Success Is Hidden in Daily Routines
+
+Many people wait for motivation before they act.
+
+Successful people build routines instead.
+
+Motivation comes and goes, but discipline keeps you moving even when you don't feel like it.
+<ol>
+    
+    <li>Your morning routine...</li>
+    <li>Your study routine...</li>
+    <li>Your reading habit...</li>
+    <li>Your exercise routine...</li>
+    <li>Your attitude towards people...</li>
+    
+</ol>
+<em>These quiet, daily practices determine the quality of your future.</em>
+
+<h3>Habits That Every Young Person Should Develop</h3>
+<ul>
+    
+    1. Read Every Day
+    
+    <li>
+        Reading expands your knowledge, vocabulary, creativity, and understanding of the world.
+        Even fifteen minutes of reading each day can make a remarkable difference over time.</li>
+        
+        <li>2. Learn Something New
+            
+            Never stop learning.
+            
+    Develop a new skill, ask questions, explore ideas, and remain curious.
+    
+    Growth begins when learning never ends.</li>
+    
+    <li>3. Manage Your Time Wisely
+    
+    Time is one of life's greatest gifts.
+
+Spend more time building your future than entertaining distractions.
+
+Every minute invested wisely becomes part of tomorrow's success.</li>
+
+<li>4. Speak Positively
+
+Your words influence your thoughts, and your thoughts influence your actions.
+
+Develop the habit of encouraging yourself and others.
+
+Choose words that build rather than destroy.</li>
+
+<li>5. Exercise Your Body
+
+    A healthy body supports a healthy mind.
+    
+    Regular physical activity improves concentration, confidence, and emotional well-being.
+    
+    Movement is an investment in your future health.</li>
+    
+    <li>6. Pray and Reflect
+        
+        Growth is not only intellectual; it is also spiritual.
+        
+        Spend time with God.</li>
+    </ul>
+    
+<h3>Reflect on your day.</h3>
+
+<em>Ask yourself:</em>
+
+<li>"What did I learn today?"</li>
+
+<li> "How can I become better tomorrow?"</li>
+
+<h3>The Bamboo Lesson Revisited</h3>
+
+The Chinese bamboo tree spends years growing roots before it grows above the surface.
+
+<p>Likewise, your daily habits are your roots.</p>
+
+People may not notice them today.
+
+They may never applaud your consistency.
+
+But one day, your results will reveal the work you have been doing in secret.
+
+Never underestimate invisible progress.
+
+A Message to Parents
+
+Children learn more from what they repeatedly observe than from what they occasionally hear.
+
+If you want your child to love reading, let them see you reading.
+
+If you want them to respect others, let them observe your respect.
+
+If you want them to be disciplined, demonstrate discipline in your own life.
+
+Children imitate before they internalize.
+
+Your habits are shaping theirs.
+
+<h3>Reflection Questions</h3>
+<ul>
+<li>- What habit is helping me grow?</li>
+<li>- What habit is limiting my progress?</li>
+<li>- What small habit can I begin today that my future self will thank me for?</li>
+<li>- Am I becoming intentional with my daily routines?</li>
+</ul>
+
+<h3>Weekly Challenge</h3>
+
+<strong>Choose one positive habit to practise every day for the next 21 days.</strong>
+
+<br><em>It could be:</em>
+<ul>
+    <li>- Reading 10 pages.</li>
+    <li>- Exercising for 20 minutes.</li>
+    <li>- Spending time in prayer.</li>
+    <li>- Writing in a journal.</li>
+    <li>- Learning five new words.</li>
+    <li>- Speaking one encouraging word to someone each day.</li>
+</ul>
+
+<strong>Keep a record of your progress.</strong>
+
+Remember, consistency matters more than perfection.
+
+<h3>Conclusion</h3>
+
+Your future is not determined by one great decision alone.
+
+It is built by the small decisions you make every single day.
+
+The habits you choose today will become the lifestyle you live tomorrow.
+
+So choose habits that nourish your mind, strengthen your character, deepen your faith, and prepare you for the future you desire.
+
+Because success is not an event.
+
+<strong>It is a habit.</strong>
+
+<h3>Thought for the Week</h3>
+
+"Never despise small beginnings. The little things you do consistently today will become the great things people admire tomorrow."
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+</header>
+</body>
+</html>
